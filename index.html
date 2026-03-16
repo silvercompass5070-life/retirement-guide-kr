@@ -1,0 +1,354 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.wrap{max-width:680px;margin:0 auto;padding:1rem}
+.brand{display:flex;align-items:center;gap:10px;padding:1rem 0 1.5rem}
+.brand-icon{width:40px;height:40px;border-radius:50%;background:var(--color-background-info);display:flex;align-items:center;justify-content:center;font-size:20px}
+.brand-name{font-size:18px;font-weight:500;color:var(--color-text-primary)}
+.brand-sub{font-size:13px;color:var(--color-text-secondary)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.5rem}
+.tab{padding:10px 16px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-secondary);font-size:15px;cursor:pointer;transition:all .15s}
+.tab.active{background:var(--color-background-info);color:var(--color-text-info);border-color:var(--color-border-info);font-weight:500}
+.panel{display:none}
+.panel.active{display:block}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem;margin-bottom:1rem}
+h2{font-size:20px;font-weight:500;color:var(--color-text-primary);margin-bottom:.75rem}
+h3{font-size:17px;font-weight:500;color:var(--color-text-primary);margin-bottom:.5rem}
+p{font-size:16px;line-height:1.7;color:var(--color-text-secondary);margin-bottom:.5rem}
+.highlight{font-size:28px;font-weight:500;color:var(--color-text-info)}
+.warn{color:var(--color-text-danger)}
+.ok{color:var(--color-text-success)}
+.label{font-size:14px;color:var(--color-text-secondary);margin-bottom:4px}
+.big-btn{width:100%;padding:16px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);font-size:17px;cursor:pointer;margin-top:.5rem;font-weight:500}
+.big-btn:hover{background:var(--color-background-secondary)}
+.row{display:flex;align-items:center;gap:12px;margin-bottom:1rem}
+.row label{font-size:16px;color:var(--color-text-primary);flex:1}
+.row input[type=range]{flex:2}
+.row .val{font-size:16px;font-weight:500;min-width:64px;text-align:right}
+.result-box{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:1rem;margin-top:1rem}
+.result-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary);font-size:16px}
+.result-row:last-child{border:none;font-weight:500;font-size:18px}
+.check-item{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:0.5px solid var(--color-border-tertiary);cursor:pointer}
+.check-item:last-child{border:none}
+.check-box{width:28px;height:28px;min-width:28px;border:0.5px solid var(--color-border-secondary);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:16px;background:var(--color-background-primary)}
+.check-box.done{background:var(--color-background-success);border-color:var(--color-border-success)}
+.check-text{font-size:16px;color:var(--color-text-primary);line-height:1.5}
+.check-sub{font-size:14px;color:var(--color-text-secondary);margin-top:2px}
+.badge{display:inline-block;padding:3px 10px;border-radius:var(--border-radius-md);font-size:13px;font-weight:500;background:var(--color-background-danger);color:var(--color-text-danger);margin-left:8px}
+.badge.ok{background:var(--color-background-success);color:var(--color-text-success)}
+.vs-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.vs-card{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:1rem;border:0.5px solid var(--color-border-tertiary)}
+.vs-card h3{font-size:16px;margin-bottom:.5rem}
+.vs-card p{font-size:15px}
+.meter{height:14px;background:var(--color-background-secondary);border-radius:99px;overflow:hidden;margin:6px 0}
+.meter-bar{height:100%;border-radius:99px;background:var(--color-background-info);transition:width .4s}
+@media(max-width:500px){.vs-grid{grid-template-columns:1fr}.tabs .tab{font-size:14px;padding:8px 12px}}
+</style>
+<div class="wrap">
+  <div class="brand">
+    <div class="brand-icon">🧭</div>
+    <div>
+      <div class="brand-name">노후 나침반</div>
+      <div class="brand-sub">2026 국민연금·건강보험 완벽 가이드</div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="show('연금')">국민연금</button>
+    <button class="tab" onclick="show('계산기')">수령 계산기</button>
+    <button class="tab" onclick="show('건강')">건강보험료</button>
+    <button class="tab" onclick="show('체크')">준비 체크리스트</button>
+  </div>
+
+  <!-- 국민연금 -->
+  <div class="panel active" id="panel-연금">
+    <div class="card">
+      <h2>임의계속가입 — 핵심 요약</h2>
+      <p>60~65세 미만이라면 국민연금을 계속 낼 수 있습니다.</p>
+      <div style="margin:1rem 0">
+        <div class="row"><label>추가 납부 1년마다</label><span class="highlight ok">+5%</span></div>
+        <div class="row"><label>15년 vs 10년 가입</label><span class="highlight ok">+30%</span></div>
+        <div class="row"><label>2026년 보험료율</label><span class="highlight">9.5%</span></div>
+        <div class="row"><label>소득대체율 목표</label><span class="highlight ok">43%</span></div>
+      </div>
+      <p style="font-size:14px;color:var(--color-text-secondary)">보험료는 전액 소득공제 적용 → 절세 + 수령액 동시 상승</p>
+    </div>
+
+    <div class="card">
+      <h2>재직 중에도 연금 100% 받는다</h2>
+      <p>2025년부터 <strong>월 509만원(A값)</strong>까지 일해도 연금이 깎이지 않습니다.</p>
+      <div style="background:var(--color-background-success);border-radius:var(--border-radius-md);padding:1rem;margin-top:.75rem">
+        <p style="color:var(--color-text-success);font-size:16px">이제 일하면서 연금을 동시에 받아도 됩니다!</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>임의가입 vs 임의계속가입</h2>
+      <div class="vs-grid">
+        <div class="vs-card">
+          <h3>임의가입</h3>
+          <p>대상: 18~60세 미만</p>
+          <p style="margin-top:.5rem;font-size:14px;color:var(--color-text-secondary)">소득 없는 분이 연금 자격을 새로 만들 때</p>
+        </div>
+        <div class="vs-card" style="border-color:var(--color-border-info)">
+          <h3 style="color:var(--color-text-info)">임의계속가입 ★</h3>
+          <p>대상: 60~65세 미만</p>
+          <p style="margin-top:.5rem;font-size:14px;color:var(--color-text-secondary)">기존 자격 유지하며 수령액을 극대화할 때</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>조기수령 주의 — 손익분기점 76세</h2>
+      <p>1년 일찍 받을 때마다 <span class="warn">영구 6% 감액</span></p>
+      <p style="margin:.5rem 0">최대 5년 조기 = 평생 <span class="warn" style="font-size:20px;font-weight:500">30% 손해</span></p>
+      <div class="meter"><div class="meter-bar" style="width:70%"></div></div>
+      <p style="font-size:14px;color:var(--color-text-secondary)">76세 이후 생존 시 정상수령이 누적 6,000만원 이상 유리</p>
+    </div>
+  </div>
+
+  <!-- 계산기 -->
+  <div class="panel" id="panel-계산기">
+    <div class="card">
+      <h2>내 예상 수령액 계산기</h2>
+      <p style="margin-bottom:1rem">슬라이더를 움직여 확인하세요</p>
+
+      <div class="row">
+        <label>현재 나이</label>
+        <input type="range" min="50" max="64" value="58" id="age" oninput="calc()">
+        <span class="val" id="age-v">58세</span>
+      </div>
+      <div class="row">
+        <label>현재 가입기간</label>
+        <input type="range" min="5" max="20" value="10" id="period" oninput="calc()">
+        <span class="val" id="period-v">10년</span>
+      </div>
+      <div class="row">
+        <label>추가 납부 예정</label>
+        <input type="range" min="0" max="5" value="3" id="extra" oninput="calc()">
+        <span class="val" id="extra-v">3년</span>
+      </div>
+      <div class="row">
+        <label>현재 월 소득</label>
+        <input type="range" min="100" max="600" step="10" value="300" id="income" oninput="calc()">
+        <span class="val" id="income-v">300만원</span>
+      </div>
+
+      <div class="result-box" id="calc-result">
+        <div class="result-row"><span>총 가입기간</span><span id="r-period">13년</span></div>
+        <div class="result-row"><span>월 납부 보험료</span><span id="r-pay">28만 5천원</span></div>
+        <div class="result-row"><span>수령 시작 나이</span><span id="r-start">63세</span></div>
+        <div class="result-row"><span>예상 월 수령액</span><span id="r-pension" style="color:var(--color-text-info)">약 65만원</span></div>
+      </div>
+      <p style="font-size:13px;color:var(--color-text-secondary);margin-top:.75rem">실제 수령액은 국민연금 앱에서 정확하게 확인하세요</p>
+      <button class="big-btn" onclick="sendPrompt('국민연금 예상수령액을 더 정확하게 계산하는 방법 알려줘')">더 정확한 계산 방법 알아보기 ↗</button>
+    </div>
+
+    <div class="card">
+      <h2>조기수령 손해 계산</h2>
+      <div class="row">
+        <label>조기수령 연수</label>
+        <input type="range" min="0" max="5" value="3" id="early" step="1" oninput="earlyCalc()">
+        <span class="val" id="early-v">3년</span>
+      </div>
+      <div class="result-box">
+        <div class="result-row"><span>영구 감액률</span><span id="e-cut" class="warn">18%</span></div>
+        <div class="result-row"><span>손익분기점</span><span id="e-bep">76세</span></div>
+        <div class="result-row"><span>84세까지 총 손해액</span><span id="e-loss" class="warn">약 3,024만원</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 건강보험 -->
+  <div class="panel" id="panel-건강">
+    <div class="card">
+      <h2>피부양자 자격 기준</h2>
+      <p style="margin-bottom:1rem">소득이 아래 기준을 넘으면 <span class="warn">지역가입자</span>로 전환됩니다</p>
+      <div class="result-box">
+        <div class="result-row"><span>연간 소득 기준</span><span class="warn" style="font-size:18px">2,000만원</span></div>
+        <div class="result-row"><span>월 환산</span><span class="warn">167만원</span></div>
+        <div class="result-row"><span>합산 소득 종류</span><span>공적연금+금융+임대+사업</span></div>
+      </div>
+      <div style="background:var(--color-background-danger);border-radius:var(--border-radius-md);padding:1rem;margin-top:.75rem">
+        <p style="color:var(--color-text-danger)">탈락 시: 재산·자동차까지 점수화 → 보험료 급등</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>내 피부양자 자격 확인</h2>
+      <div class="row">
+        <label>월 공적연금 소득</label>
+        <input type="range" min="0" max="300" step="10" value="100" id="s1" oninput="healthCalc()">
+        <span class="val" id="s1-v">100만원</span>
+      </div>
+      <div class="row">
+        <label>월 금융 소득</label>
+        <input type="range" min="0" max="200" step="5" value="50" id="s2" oninput="healthCalc()">
+        <span class="val" id="s2-v">50만원</span>
+      </div>
+      <div class="row">
+        <label>월 임대·기타 소득</label>
+        <input type="range" min="0" max="200" step="5" value="0" id="s3" oninput="healthCalc()">
+        <span class="val" id="s3-v">0만원</span>
+      </div>
+      <div class="result-box" id="health-result">
+        <div class="result-row"><span>월 합산 소득</span><span id="h-total">150만원</span></div>
+        <div class="result-row"><span>연간 합산</span><span id="h-year">1,800만원</span></div>
+        <div class="result-row"><span>피부양자 자격</span><span id="h-status" class="ok">유지 가능</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>퇴직 후 건보료 절약법</h2>
+      <div class="check-item" style="cursor:default">
+        <div class="check-box done">✓</div>
+        <div>
+          <div class="check-text">임의계속가입 신청 (퇴직 후 2개월 내)</div>
+          <div class="check-sub">최대 36개월 직장 보험료 유지</div>
+        </div>
+      </div>
+      <div class="check-item" style="cursor:default">
+        <div class="check-box done">✓</div>
+        <div>
+          <div class="check-text">주택 금융부채 공제 신청</div>
+          <div class="check-sub">대출잔액증명서 + 등기서류 지참, 자동 반영 안됨</div>
+        </div>
+      </div>
+      <div class="check-item" style="cursor:default">
+        <div class="check-box done">✓</div>
+        <div>
+          <div class="check-text">ISA·연금저축 비과세 계좌 활용</div>
+          <div class="check-sub">금융소득 1,000만원 초과 시 전액 합산 → 비과세로 회피</div>
+        </div>
+      </div>
+      <div class="check-item" style="cursor:default">
+        <div class="check-box done">✓</div>
+        <div>
+          <div class="check-text">월 60시간 이상 근무 → 직장가입자 전환</div>
+          <div class="check-sub">보험료 50% 사업주 부담 + 재산 점수 제외</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 체크리스트 -->
+  <div class="panel" id="panel-체크">
+    <div class="card">
+      <h2>은퇴 준비 체크리스트</h2>
+      <p style="margin-bottom:1rem">항목을 클릭하면 완료 처리됩니다</p>
+      <div id="checklist">
+        <div class="check-item" onclick="toggle(this)">
+          <div class="check-box"></div>
+          <div><div class="check-text">국민연금 예상수령액 조회했다</div><div class="check-sub">앱 또는 홈페이지 → 내 연금 알아보기</div></div>
+        </div>
+        <div class="check-item" onclick="toggle(this)">
+          <div class="check-box"></div>
+          <div><div class="check-text">임의계속가입 여부 결정했다</div><div class="check-sub">60~65세 대상, 수령액 5%씩 증가</div></div>
+        </div>
+        <div class="check-item" onclick="toggle(this)">
+          <div class="check-box"></div>
+          <div><div class="check-text">조기수령 vs 정상수령 비교했다</div><div class="check-sub">76세 기준 손익분기점 계산</div></div>
+        </div>
+        <div class="check-item" onclick="toggle(this)">
+          <div class="check-box"></div>
+          <div><div class="check-text">건강보험 피부양자 자격 확인했다</div><div class="check-sub">연 소득 2,000만원 이하 유지 목표</div></div>
+        </div>
+        <div class="check-item" onclick="toggle(this)">
+          <div class="check-box"></div>
+          <div><div class="check-text">퇴직 후 건강보험 임의계속가입 신청했다</div><div class="check-sub">첫 고지서 받고 2개월 내 신청 필수</div></div>
+        </div>
+        <div class="check-item" onclick="toggle(this)">
+          <div class="check-box"></div>
+          <div><div class="check-text">주택 대출금 건보료 공제 신청했다</div><div class="check-sub">공단에 직접 신청, 자동 반영 안됨</div></div>
+        </div>
+        <div class="check-item" onclick="toggle(this)">
+          <div class="check-box"></div>
+          <div><div class="check-text">ISA 또는 연금저축 계좌 개설했다</div><div class="check-sub">금융소득 비과세로 건보료 절감</div></div>
+        </div>
+        <div class="check-item" onclick="toggle(this)">
+          <div class="check-box"></div>
+          <div><div class="check-text">3층 연금(국민·퇴직·개인) 현황 파악했다</div><div class="check-sub">국민연금 앱에서 통합 진단 가능</div></div>
+        </div>
+        <div class="check-item" onclick="toggle(this)">
+          <div class="check-box"></div>
+          <div><div class="check-text">국민연금 신청 서류 준비했다</div><div class="check-sub">신분증 + 통장 사본, 앱/방문 모두 가능</div></div>
+        </div>
+      </div>
+      <div class="result-box" style="margin-top:1rem;text-align:center">
+        <p class="label">완료 항목</p>
+        <p class="highlight" id="check-count">0 / 9</p>
+        <div class="meter" style="margin-top:.5rem"><div class="meter-bar" id="check-bar" style="width:0%"></div></div>
+      </div>
+    </div>
+    <button class="big-btn" onclick="sendPrompt('내 국민연금 상황에 맞는 전략을 더 자세히 알려줘')">내 상황에 맞는 전략 상담받기 ↗</button>
+  </div>
+</div>
+
+<script>
+function show(tab){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('panel-'+tab).classList.add('active');
+}
+
+function calc(){
+  var age=+document.getElementById('age').value;
+  var period=+document.getElementById('period').value;
+  var extra=+document.getElementById('extra').value;
+  var income=+document.getElementById('income').value;
+  document.getElementById('age-v').textContent=age+'세';
+  document.getElementById('period-v').textContent=period+'년';
+  document.getElementById('extra-v').textContent=extra+'년';
+  document.getElementById('income-v').textContent=income+'만원';
+  var total=period+extra;
+  var pay=Math.round(income*9.5/100);
+  var startAge=65-(5-extra>0?0:0);
+  var pension=Math.round(total*4.5+20);
+  document.getElementById('r-period').textContent=total+'년';
+  document.getElementById('r-pay').textContent=pay+'만원';
+  document.getElementById('r-start').textContent='65세';
+  document.getElementById('r-pension').textContent='약 '+pension+'만원';
+}
+
+function earlyCalc(){
+  var y=+document.getElementById('early').value;
+  document.getElementById('early-v').textContent=y+'년';
+  var cut=y*6;
+  var bep=y>0?(70+y):'-';
+  var loss=Math.round(y*6*50*12/100);
+  document.getElementById('e-cut').textContent=cut+'%';
+  document.getElementById('e-bep').textContent=y>0?bep+'세':'-';
+  document.getElementById('e-loss').textContent=y>0?'약 '+loss+'만원':'없음';
+  document.getElementById('e-cut').className=y>0?'warn':'ok';
+  document.getElementById('e-loss').className=y>0?'warn':'ok';
+}
+
+function healthCalc(){
+  var s1=+document.getElementById('s1').value;
+  var s2=+document.getElementById('s2').value;
+  var s3=+document.getElementById('s3').value;
+  document.getElementById('s1-v').textContent=s1+'만원';
+  document.getElementById('s2-v').textContent=s2+'만원';
+  document.getElementById('s3-v').textContent=s3+'만원';
+  var total=s1+s2+s3;
+  var year=total*12;
+  document.getElementById('h-total').textContent=total.toLocaleString()+'만원';
+  document.getElementById('h-year').textContent=year.toLocaleString()+'만원';
+  var ok=year<=2000;
+  var el=document.getElementById('h-status');
+  el.textContent=ok?'유지 가능':'탈락 위험!';
+  el.className=ok?'ok':'warn';
+}
+
+function toggle(el){
+  var box=el.querySelector('.check-box');
+  box.classList.toggle('done');
+  box.textContent=box.classList.contains('done')?'✓':'';
+  var total=document.querySelectorAll('.check-item').length;
+  var done=document.querySelectorAll('.check-box.done').length;
+  document.getElementById('check-count').textContent=done+' / '+total;
+  document.getElementById('check-bar').style.width=Math.round(done/total*100)+'%';
+}
+</script>
